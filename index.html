@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le Général – Waterloo 1815</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- ===================== AUFSTELLUNGS-BILDSCHIRM ===================== -->
+  <div id="setup-screen" class="screen">
+    <header class="setup-header">
+      <h1>LE GÉNÉRAL</h1>
+      <p class="subtitle">Historisches Kommandospiel · Waterloo, 18. Juni 1815 · Du bist General Wellington</p>
+    </header>
+    <div class="setup-grid">
+      <section class="setup-map-panel">
+        <h2>1. Karte &amp; deine Position</h2>
+        <p class="hint">Klicke in die <strong>Alliierte Aufstellungszone</strong>, um deine eigene Position (Hauptquartier) zu wählen. Von dort siehst du nur, was Sichtlinie und Fernrohr erlauben.</p>
+        <canvas id="setup-map" width="640" height="480"></canvas>
+        <p id="setup-pos" class="hint">Aktuelle Position: <em>Mont-Saint-Jean, Wegkreuzung</em> (Standard)</p>
+      </section>
+      <section class="setup-oob-panel">
+        <h2>2. Generalstab &amp; Truppengliederung</h2>
+        <p class="hint">Historische Gliederung. Du kannst Verbände anderen Brigaden/Divisionen zuordnen – die Befehlskette passt sich an. Offiziersnamen und Stärken sind historisch.</p>
+        <div id="setup-oob" class="oob-editor"></div>
+      </section>
+      <section class="setup-info-panel">
+        <h2>3. Lage</h2>
+        <div class="scenario-text">
+          <p><strong>11:30 Uhr, Plateau von Mont-Saint-Jean.</strong> Die französische große Batterie hat das Feuer noch nicht eröffnet. Napoleons I. Korps unter d'Erlon steht im Süden hinter dem Rückhang – für dich unsichtbar.</p>
+          <p>Dir stehen Teile der 2. Niederländischen Division, Pictons 5. Division, Halketts Brigade, die Besatzung von La Haye Sainte und Uxbridges Kavallerie zur Verfügung. Die Franzosen werden die durch die Erinnerung an Quatre Bras geschwächte Brigade Bylandt und den Sockel bei La Haye Sainte angreifen.</p>
+          <p>Du befiehlst <em>nicht</em> direkt: Jeder Befehl reitet per Adjutant zum Divisions- oder Brigadegeneral, wird dort gelesen, ausgelegt und nach unten weitergegeben. Meldungen reiten denselben Weg zurück zu dir. Was du nicht siehst und nicht gemeldet bekommst, weißt du nicht.</p>
+          <p class="muted">Quellen der Truppengliederung: Order of Battle der Waterloo-Kampagne (Wikipedia, nach Nofi/Adkin), Bataillonsstärken teils beste Schätzung (≈).</p>
+        </div>
+        <h2>4. Ziel</h2>
+        <p class="hint">Halte die Linie am Höhenrücken (Ohain-Straße) bis 14:00 Uhr. Ein französischer Durchbruch nordwärts über die Straße bedeutet Niederlage.</p>
+        <button id="btn-start" class="btn-primary">Schlacht beginnen</button>
+        <div id="setup-error" class="error"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ===================== SCHLACHT-BILDSCHIRM ===================== -->
+  <div id="battle-screen" class="screen hidden">
+    <div id="topbar">
+      <div class="tb-left">
+        <span class="brand">LE GÉNÉRAL</span>
+        <span id="clock" class="clock">11:30</span>
+        <span id="speed-controls">
+          <button data-speed="0" class="speed-btn">❚❚</button>
+          <button data-speed="1" class="speed-btn active">I</button>
+          <button data-speed="2" class="speed-btn">II</button>
+          <button data-speed="3" class="speed-btn">III</button>
+        </span>
+      </div>
+      <div class="tb-center" id="objective-status"></div>
+      <div class="tb-right">
+        <span id="adjutant-pool" title="Verfügbare Adjutanten (ADC)"></span>
+      </div>
+    </div>
+    <div id="main-area">
+      <aside id="oob-panel">
+        <h3>Generalstab</h3>
+        <div id="battle-oob"></div>
+      </aside>
+      <div id="canvas-wrap">
+        <canvas id="battle-canvas"></canvas>
+        <div id="mode-banner" class="hidden"></div>
+        <div id="tooltip" class="hidden"></div>
+        <div id="order-panel" class="hidden">
+          <h4 id="order-target"></h4>
+          <div id="order-buttons"></div>
+          <button id="order-close" class="btn-ghost">Abbrechen</button>
+        </div>
+      </div>
+      <aside id="report-panel">
+        <h3>Meldungen</h3>
+        <div id="report-feed"></div>
+      </aside>
+    </div>
+    <div id="bottom-bar">
+      <div id="selected-info"></div>
+      <canvas id="minimap" width="240" height="180"></canvas>
+    </div>
+    <div id="end-overlay" class="hidden">
+      <div class="end-card">
+        <h2 id="end-title"></h2>
+        <p id="end-text"></p>
+        <button id="end-restart" class="btn-primary">Zurück zum Aufbau</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
